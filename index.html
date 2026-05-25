@@ -434,19 +434,22 @@
             { name: "Palemira Mimitel Krum 5*", resort: "Крюхмальсиль", country: "Королевство Гахогах", currency: "гнт", foodRaw: "AL, UAL", priceMin: 1120, priceMax: 3786, stars: 5, description: "Премиальный отдых в сердце региона. Высокие стандарты и внимание к каждой детали." }
         ];
 
-        hotelDatabase.forEach((hotel) => {
-            let name = hotel.name.replace(/\s*\d+\*$/, '');
-            let cleanName = name
-                .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-                .replace(/[^a-zA-Z0-9\s-]/g, '')
-                .replace(/-/g, ' ')
-                .split(' ')
-                .filter(word => word.length > 0)
-                .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
-                .join('');
-            
-            hotel.img = `img/${cleanName}.jpg`;
-        });
+    hotelDatabase.forEach((hotel) => {
+    // 1. Убираем звездочки и цифры в конце названия (например, " 4*")
+    let name = hotel.name.replace(/\s*\d+\*$/, '');
+    
+    // 2. Функция нормализации (транслит и удаление знаков)
+    let cleanName = name
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "") 
+        .replace(/[^a-zA-Z0-9\s-]/g, '')                
+        .replace(/-/g, ' ')                            
+        .split(' ')                                    
+        .filter(word => word.length > 0)               
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()) 
+        .join('');                                     
+    
+    hotel.img = `img/${cleanName}.jpg`;
+});
         
         let currentSearch = {};
         let activeHotel = null; 
