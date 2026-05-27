@@ -21,11 +21,10 @@
         
         header { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
         .logo { font-size: 24px; font-weight: bold; color: #cc1b5e; display: flex; align-items: center; gap: 10px; }
-        .logo img { height: 35px; width: auto; object-fit: contain; }
         .contact-info { color: var(--primary); font-weight: bold; font-size: 18px; }
         .nav-links { display: flex; gap: 25px; }
-        .nav-links a { font-weight: 500; color: var(--text-dark); }
-        .nav-links a:hover { color: var(--primary); }
+        .nav-links a { font-weight: 500; color: var(--text-dark); transition: 0.2s; }
+        .nav-links a:hover, .nav-links a.active-link { color: var(--primary); }
         .btn-request { background: var(--primary); color: white; padding: 12px 28px; border-radius: 30px; font-size: 15px; font-weight: 600;}
         .btn-request:hover { background: var(--primary-hover); }
 
@@ -49,13 +48,17 @@
         .hotel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(500px, 1fr)); gap: 25px; margin-top: 20px; }
         .hotel-card { background: white; border-radius: 16px; display: flex; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; }
         .hotel-card:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
-        .hotel-card-img { width: 200px; min-height: 200px; background-size: cover; background-position: center; flex-shrink: 0; background-color: #eee; }
+        .hotel-card-img { width: 200px; min-height: 200px; background-size: cover; background-position: center; flex-shrink: 0; background-color: #eee; position: relative; }
         .hotel-card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
         .stars { color: #ffbc00; font-size: 14px; margin-bottom: 4px; letter-spacing: 1px; }
         .hotel-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; color: var(--text-dark); }
         .price-box { background: var(--primary); color: white; padding: 8px 16px; border-radius: 12px; text-align: right; }
         .price-value { font-size: 18px; font-weight: 700; }
         .price-label { font-size: 11px; opacity: 0.9; }
+
+        /* Элементы для горящих туров */
+        .discount-badge { position: absolute; top: 15px; right: 15px; background: #e74c3c; color: white; padding: 6px 12px; border-radius: 8px; font-weight: bold; font-size: 14px; box-shadow: 0 4px 10px rgba(231,76,60,0.3); z-index: 2; }
+        .old-price { text-decoration: line-through; color: #ffd1d1; font-size: 13px; margin-bottom: 2px; }
 
         .btn-back { color: var(--primary); font-weight: 600; margin-bottom: 25px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
         .detail-wrapper { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.03); display: flex; flex-direction: column; }
@@ -79,9 +82,9 @@
         .ticket-icon { width: 30px; font-size: 18px; color: #555; text-align: center; margin-right: 15px; flex-shrink: 0; }
         .ticket-label { width: 170px; font-size: 13px; font-weight: 600; color: #555; line-height: 1.3; flex-shrink: 0; }
         .ticket-content { flex: 1; font-size: 14px; color: var(--text-dark); display: flex; align-items: center; gap: 15px; flex-wrap: wrap;}
-        .ticket-content select { padding: 5px 10px; border-radius: 5px; border: 1px solid #ccc; font-weight: 600; color: var(--text-dark); outline: none; cursor: pointer; width: auto;}
+        .ticket-content select { padding: 5px 10px; border-radius: 5px; border: 1px solid #ccc; font-weight: 600; color: var(--text-dark); outline: none; cursor: pointer; }
         
-        .flight-route { display: flex; align-items: center; justify-content: space-between; width: 100%; text-align: center; margin-top: 10px; }
+        .flight-route { display: flex; align-items: center; justify-content: space-between; width: 100%; text-align: center; }
         .flight-leg { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
         .flight-leg.right { align-items: flex-end; text-align: right; }
         .flight-date { color: var(--primary); font-size: 13px; font-weight: 600; margin-bottom: 4px; text-transform: capitalize;}
@@ -97,14 +100,12 @@
 
         .ticket-sidebar { width: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #f3f3f5; padding-left: 10px; flex-shrink: 0; }
         .sidebar-total { font-size: 12px; color: var(--text-light); margin-bottom: 5px; }
-        .sidebar-price { font-size: 26px; font-weight: bold; color: var(--primary); margin-bottom: 25px; text-align: center; }
+        .sidebar-price { font-size: 26px; font-weight: bold; color: var(--primary); margin-bottom: 10px; text-align: center; }
         .btn-blue { background: #18d2d2; color: white; width: 100%; padding: 12px; border-radius: 25px; font-size: 14px; font-weight: 600; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(24,210,210,0.3); }
         .btn-blue:hover { background: #15bcbc; }
         .btn-orange { background: #f89e24; color: white; width: 100%; padding: 12px; border-radius: 25px; font-size: 14px; font-weight: 600; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(248,158,36,0.3); }
         .btn-orange:hover { background: #e08b1d; }
         .sidebar-code { font-size: 12px; color: var(--text-dark); }
-
-        .flight-option-item:hover { background: #f9f9f9 !important; }
 
         @media (max-width: 992px) { .hotel-grid { grid-template-columns: 1fr; } }
         @media (max-width: 768px) {
@@ -124,16 +125,15 @@
 <body>
 
     <header>
-        <div class="logo">
-            <img src="img/logo.png" alt="Logo" onerror="this.style.display='none'"> 
-            ✈️ Mimitour
-        </div>
+        <div class="logo">✈️ Mimitour</div>
         <nav class="nav-links">
-            <a href="#" onclick="showView('view-home')">Главная</a>
-            <a href="#">Туры</a>
+            <a href="#" onclick="showView('view-home')" class="active-link" id="link-home">Главная</a>
+            <a href="#" onclick="showView('view-hot')" id="link-hot">🔥 Горящие туры</a>
+            <a href="#">Услуги</a>
+            <a href="#">Контакты</a>
         </nav>
-        <div class="contact-info">📞 @momodogg</div>
-        <button class="btn-request" onclick="alert('Напишите в тг @momodogg')">Отправить запрос</button>
+        <div class="contact-info">📞 +380973785140</div>
+        <button class="btn-request">Отправить запрос</button>
     </header>
 
     <main>
@@ -177,7 +177,7 @@
                             <option value="Блакторнен">Блакторнен</option>
                             <option value="Стенборг">Стенборг</option>
                             <option value="Грёнкасл">Грёнкасл</option>
-                            <option value="Солмира">Солмира</option>
+                            <option value="Фаворида">Фаворида</option>
                             <option value="Козявкино">Козявкино</option>
                             <option value="Пуэрто-Пернито">Пуэрто-Пернито</option>
                             <option value="Портжополь">Портжополь</option>
@@ -198,13 +198,18 @@
             </div>
         </section>
 
+        <section id="view-hot" class="view">
+            <h2 style="margin-bottom: 25px; color: #cc1b5e; font-size: 28px;">🔥 Горящие туры</h2>
+            <div class="hotel-grid" id="hot-container"></div>
+        </section>
+
         <section id="view-results" class="view">
             <div class="btn-back" onclick="showView('view-home')">← Назад к поиску</div>
             <div class="hotel-grid" id="hotel-container"></div>
         </section>
 
         <section id="view-details" class="view">
-            <div class="btn-back" onclick="showView('view-results')">← Вернуться к результатам поиска</div>
+            <div class="btn-back" onclick="showView('view-home')">← Вернуться</div>
             
             <div class="detail-wrapper">
                 <div class="detail-tabs">
@@ -247,20 +252,10 @@
                             </div>
                         </div>
 
-                        <div class="ticket-row" style="padding: 20px; flex-direction: column; align-items: stretch;">
-                            
-                            <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; margin-bottom: 5px; flex-wrap: wrap; gap: 10px;">
-                                <div style="display: flex; align-items: center; gap: 15px;">
-                                    <div class="ticket-icon">✈️</div>
-                                    <div style="font-weight: bold; font-size: 15px; color: var(--primary);" id="sf-airline-name">Выбор рейса</div>
-                                </div>
-                                <button onclick="toggleFlightOptions()" style="background: #eef2f5; border: none; padding: 8px 15px; border-radius: 8px; font-weight: 600; color: var(--primary); cursor: pointer; transition: 0.2s;">Изменить рейс ▾</button>
-                            </div>
-
-                            <div id="flight-options-list" style="display: none; width: 100%; margin-bottom: 15px; margin-top: 10px; flex-direction: column; gap: 8px;">
-                                </div>
-                            
-                            <div class="ticket-content" style="width: 100%; margin-top: 10px;">
+                        <div class="ticket-row" style="padding: 20px;">
+                            <div class="ticket-icon">📅</div>
+                            <div class="ticket-label">Дата отправления<br>и длительность</div>
+                            <div class="ticket-content">
                                 <div class="flight-route">
                                     <div class="flight-leg">
                                         <div class="flight-date" id="fl-date-out"></div>
@@ -297,13 +292,10 @@
                         <div class="ticket-row">
                             <div class="ticket-icon">⚙️</div>
                             <div class="ticket-label">Услуги</div>
-                            <div class="ticket-content" style="color: #999; font-size: 13px; display: flex; flex-direction: column; gap: 5px; align-items: flex-start;">
-                                <label style="color: var(--text-dark); display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                                    <input type="checkbox" id="check-transfer" onchange="onTransferChange()"> 
-                                    Трансфер <span id="transfer-badge" style="font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: bold;"></span>
-                                </label>
-                                <span style="color: #2ecc71; font-weight:600;">✓ Страховка (включена)</span>
-                                <span>- Виза (не требуется)</span>
+                            <div class="ticket-content" style="color: #999; font-size: 13px;">
+                                <span style="margin-right:15px">- Трансфер</span>
+                                <span style="color: #2ecc71; font-weight:600; margin-right:15px">✓ Страховка</span>
+                                <span>- Виза</span>
                             </div>
                         </div>
 
@@ -311,9 +303,10 @@
                     
                     <div class="ticket-sidebar">
                         <div class="sidebar-total">Итого за тур:</div>
+                        <div id="discount-display" style="color: #e74c3c; font-weight: bold; font-size: 13px; margin-bottom: 5px;"></div>
                         <div class="sidebar-price" id="detail-price"></div>
-                        <button class="btn-blue" onclick="alert('Напишите в тг @momodogg')">Задать вопрос</button>
-                        <button class="btn-orange" onclick="alert('Напишите в тг @momodogg')">Оплатить</button>
+                        <button class="btn-blue">Задать вопрос</button>
+                        <button class="btn-orange">Оплатить</button>
                         <div class="sidebar-code" id="detail-code"></div>
                     </div>
                 </div>
@@ -342,30 +335,13 @@
             "Президентский": 1.40
         };
 
-        const airlinesData = {
-            "GA": { name: "GuestAIR", multiplier: 1.0 },
-            "ML": { name: "mimiAIR", multiplier: 1.15 },
-            "PE": { name: "AirPerni", multiplier: 1.25 },
-            "DP": { name: "DELTAPLANN", multiplier: 1.20 },
-            "AL": { name: "AliLines", multiplier: 1.40 }
-        };
-
-        const cityToCodeMap = {
-            "Симамия-Сити": "SMC", "Бордель": "BRD", "Винос": "VIS", "Фаворида": "PHV",
-            "Нибиру-Сити": "NBC", "Бьоркпилс": "BKP", "Перниград": "PRG", "Мудиаалия": "MDA",
-            "Гахвиль": "GAG", "Комугиград": "KMG", "Жудас": "JDS", "Талер": "TLR",
-            "Аидруг": "AID", "Пуэрто-Пернито": "PUE", "Бабулети": "BAB", "Грёнкасл": "GKT",
-            "Грёнкастл": "GKT", "Пуэрто Пернито": "PUE",
-            "Помойкино": "BRD", "Инесбразилинск": "SMC", "Остров Святой Сальной": "BAB",
-            "Блакторнен": "BKP", "Стенборг": "TLR", "Козявкино": "MDA", "Портжополь": "PUE",
-            "Крюхмальсиль": "GAG" 
-        };
-
         const cityToCountryMap = {
             "Симамия-Сити": "Мимиляндия", "Бордель": "Мимиляндия", "Перниград": "Королевство Пернии", "Винос": "Королевство Пернии",
             "Фаворида": "Орфия", "Мудиаалия": "Эммария", "Гахвиль": "Королевство Гахогах", "Комугиград": "Инопланетяне",
             "Нибиру-Сити": "Инопланетяне", "Бьоркпилс": "Варландия", "Жудас": "Инопланетяне"
         };
+
+        const departureCitiesList = Object.keys(cityToCountryMap);
 
         const hotelDatabase = [
             { name: "Palemira Mimitel City 2*", resort: "Бордель", country: "Мимиляндия", currency: "слт", foodRaw: "RO, BB", priceMin: 180, priceMax: 680, stars: 2, description: "Уютный городской отель в самом центре, идеально подходит для бюджетных путешественников, ценящих близость к основным достопримечательностям." },
@@ -376,7 +352,7 @@
             { name: "Gravel Hotel Simamia-City 2*", resort: "Симамия-Сити", country: "Мимиляндия", currency: "слт", foodRaw: "RO, BB", priceMin: 90, priceMax: 160, stars: 2, description: "Простой и функциональный отель для любителей приключений. Чистые номера и доброжелательный персонал — всё, что нужно для отдыха после прогулок." },
             { name: "Floresta 3*", resort: "Симамия-Сити", country: "Мимиляндия", currency: "слт", foodRaw: "HB", priceMin: 120, priceMax: 190, stars: 3, description: "Уютный отель с собственной зеленой территорией. Идеальное сочетание цены и качества для семейного отпуска вдали от городской суеты." },
             { name: "Jolink hotel 3*", resort: "Симамия-Сити", country: "Мимиляндия", currency: "слт", foodRaw: "BB", priceMin: 180, priceMax: 230, stars: 3, description: "Отель в современном стиле с ярким дизайном. Удобное расположение рядом с развлекательными центрами и кафе." },
-            { name: "Palemira Mimitel Simamia 4*", resort: "Симамия-Сити", country: "Мимиляндия", currency: "слт", foodRaw: "RO, BB, HB, FB", priceMin: 210, priceMax: 570, stars: 4, description: "Комфортабельный отель с развитой инфраструктурой. Просторные номера, спа-зона и близость к главными торговыми точками города." },
+            { name: "Palemira Mimitel Simamia 4*", resort: "Симамия-Сити", country: "Мимиляндия", currency: "слт", foodRaw: "RO, BB, HB, FB", priceMin: 210, priceMax: 570, stars: 4, description: "Комфортабельный отель с развитой инфраструктурой. Просторные номера, спа-зона и близость к главным торговым точкам города." },
             { name: "Perni Grand 5*", resort: "Симамия-Сити", country: "Мимиляндия", currency: "слт", foodRaw: "BB", priceMin: 760, priceMax: 1590, stars: 5, description: "Роскошный дворец для отдыха премиум-класса. Безупречное внимание к деталям, персональный консьерж и лучшие виды в городе." },
             { name: "Dristnya Otel 1*", resort: "Помойкино", country: "Мимиляндия", currency: "слт", foodRaw: "RO", priceMin: 20, priceMax: 70, stars: 1, description: "Отель для экстремальных путешественников. Бюджетно, минималистично, для тех, кто предпочитает тратить деньги на впечатления, а не на стены." },
             { name: "Yera Hostel 2*", resort: "Инесбразилинск", country: "Мимиляндия", currency: "слт", foodRaw: "BB", priceMin: 130, priceMax: 200, stars: 2, description: "Молодежный отель с дружелюбной атмосферой. Общие зоны отдыха и близость к ночной жизни города делают его центром притяжения молодежи." },
@@ -397,7 +373,7 @@
             { name: "Son Of A Gun Taler Motel 2*", resort: "Талер", country: "Варландия", currency: "врк", foodRaw: "RO", priceMin: 15, priceMax: 80, stars: 2, description: "Брутальный мотель для настоящих ковбоев дорог. Базовый комфорт по отличной цене." },
             { name: "Palemira Mimitel Taler Resort 5*", resort: "Талер", country: "Варландия", currency: "врк", foodRaw: "AL, UAL", priceMin: 960, priceMax: 1780, stars: 5, description: "Высокогорный комфорт. Сочетание элитного спа, отличной кухни и захватывающих дух пейзажей." },
             { name: "Árott Lux Blaktornen 5*", resort: "Блакторнен", country: "Варландия", currency: "врк", foodRaw: "BB, HB, AL", priceMin: 900, priceMax: 1300, stars: 5, description: "Роскошный комплекс с собственным парком. Архитектура в стиле модерн и непревзойденное внимание к гостям." },
-            { name: "Green Hotel Forest 4*", resort: "Блакторнен", country: "Варландия", currency: "врк", foodRaw: "AL", priceMin: 100, priceMax: 600, stars: 4, description: "Лесной отель с уютными коттеджами. Идеален для уединенного отдыха с семьею в гармонии с природой." },
+            { name: "Green Hotel Forest 4*", resort: "Блакторнен", country: "Варландия", currency: "врк", foodRaw: "AL", priceMin: 100, priceMax: 600, stars: 4, description: "Лесной отель с уютными коттеджами. Идеален для уединенного отдыха с семьей в гармонии с природой." },
             { name: "VarHotel Blaktornen 3*", resort: "Блакторнен", country: "Варландия", currency: "врк", foodRaw: "RO, BB", priceMin: 200, priceMax: 400, stars: 3, description: "Тихий и спокойный отель, расположенный недалеко от исторического центра города." },
             { name: "Son Of A Gun Blaktornen Motel 1*", resort: "Блакторнен", country: "Варландия", currency: "врк", foodRaw: "RO", priceMin: 15, priceMax: 80, stars: 1, description: "Минимализм в лесу. Отличная точка для старта походов и исследования окрестностей." },
             { name: "Palemira Mimitel Calista 4*", resort: "Блакторнен", country: "Варландия", currency: "врк", foodRaw: "BB, HB, FB", priceMin: 570, priceMax: 988, stars: 4, description: "Отель с изысканным дизайном и отличным рестораном. Уют, который заставляет возвращаться снова." },
@@ -412,7 +388,7 @@
             { name: "Son Of A Gun Grenkasl Motel 2*", resort: "Грёнкасл", country: "Варландия", currency: "врк", priceMin: 15, priceMax: 80, stars: 2, description: "Простой отель для бюджетного ночлега в спокойном городке." },
             { name: "Palemira Mimitel Montelinia GreenWood 5*", resort: "Грёнкасл", country: "Варландия", currency: "врк", foodRaw: "AL, UAL", priceMin: 960, priceMax: 1780, stars: 5, description: "Роскошное уединение среди лесов. Первоклассный сервис и абсолютный покой." },
             { name: "Perniott Solmira Resort 4*", resort: "Фаворида", country: "Орфия", currency: "слт", foodRaw: "AL", priceMin: 80, priceMax: 150, stars: 4, description: "Солнечный курорт с яркой анимацией. Идеально для семей с детьми." },
-            { name: "Palemira Mimitel Solmira Premium 5*", resort: "Фаворида", country: "Орфия", currency: "слт", foodRaw: "BB, HB, FB, AL, UAL", priceMin: 972, priceMax: 2019, stars: 5, description: "Премиальный отдых с видами на океан. Безупречный стиль и приватные услуги." },
+            { name: "Palmira Mimitel Solmira Premium 5*", resort: "Фаворида", country: "Орфия", currency: "слт", foodRaw: "BB, HB, FB, AL, UAL", priceMin: 972, priceMax: 2019, stars: 5, description: "Премиальный отдых с видами на океан. Безупречный стиль и приватные услуги." },
             { name: "Solmira Beach 3*", resort: "Фаворида", country: "Орфия", currency: "слт", foodRaw: "RO, BB, HB", priceMin: 40, priceMax: 70, stars: 3, description: "Отель на первой линии с уютной пляжной зоной. Простота и комфорт." },
             { name: "Centari Solmira 3*", resort: "Фаворида", country: "Орфия", currency: "слт", foodRaw: "RO, BB", priceMin: 40, priceMax: 70, stars: 3, description: "Городской отель с доступом к пляжу. Отличное место для активного отдыха." },
             { name: "Palemira Mimitel Slat 4*", resort: "Козявкино", country: "Эммария", currency: "слт", foodRaw: "BB, HB, FB", priceMin: 570, priceMax: 988, stars: 4, description: "Уютный отель с локальным колоритом. Радушие персонала и вкусная кухня." },
@@ -434,128 +410,130 @@
             { name: "Palemira Mimitel Krum 5*", resort: "Крюхмальсиль", country: "Королевство Гахогах", currency: "гнт", foodRaw: "AL, UAL", priceMin: 1120, priceMax: 3786, stars: 5, description: "Премиальный отдых в сердце региона. Высокие стандарты и внимание к каждой детали." }
         ];
 
-    hotelDatabase.forEach((hotel) => {
-    // 1. Убираем звездочки и цифры в конце названия (например, " 4*")
-    let name = hotel.name.replace(/\s*\d+\*$/, '');
-    
-    // 2. Функция нормализации (транслит и удаление знаков)
-    let cleanName = name
-        .normalize("NFD").replace(/[\u0300-\u036f]/g, "") 
-        .replace(/[^a-zA-Z0-9\s-]/g, '')                
-        .replace(/-/g, ' ')                            
-        .split(' ')                                    
-        .filter(word => word.length > 0)               
-        .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()) 
-        .join('');                                     
-    
-    hotel.img = `img/${cleanName}.jpg`;
-});
-        
+        // ПРИВЯЗКА ЛОКАЛЬНЫХ ФОТОГРАФИЙ (ОБНОВЛЕННАЯ ЛОГИКА)
+        hotelDatabase.forEach((hotel) => {
+            let name = hotel.name.replace(/\s*\d+\*$/, '');
+            let cleanName = name
+                .normalize("NFD").replace(/[\u0300-\u036f]/g, "") 
+                .replace(/[^a-zA-Z0-9\s-]/g, '')                
+                .replace(/-/g, ' ')                            
+                .split(' ')                                    
+                .filter(word => word.length > 0)               
+                // ВНИМАНИЕ: убран .toLowerCase() чтобы сохранить CamelCase
+                .map(word => word.charAt(0).toUpperCase() + word.slice(1)) 
+                .join('');                                     
+            
+            hotel.img = `img/${cleanName}.jpg`;
+        });
+
         let currentSearch = {};
         let activeHotel = null; 
-        let activeOriginalIndex = 0;
-        let currentFlightPrograms = [];
-        let activeFlightId = 0;
+        let activeHotTourDiscount = 0; // Сохраняем процент скидки
 
-        function getAirportCode(cityName) { 
-            return cityToCodeMap[cityName] || cityName.substring(0, 3).toUpperCase(); 
+        function getRandomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
         }
 
-        // Логика подбора авиакомпаний по странам
-        function getPrimaryAirline(country) {
-            if (country === "Мимиляндия") return "ML";
-            if (["Королевство Пернии", "Орфия", "Эммария"].includes(country)) return "PE";
-            if (country === "Варландия") return "DP";
-            if (country === "Инопланетяне") return "AL";
-            return null; 
-        }
+        // ГЕНЕРАЦИЯ ГОРЯЩИХ ТУРОВ
+        let hotToursList = [];
+        function initHotTours() {
+            hotToursList = [];
+            const container = document.getElementById('hot-container');
+            container.innerHTML = "";
 
-        // Генерация доступных перелетов (всегда разные номера/время, но не скачут при каждом клике внутри отеля)
-        function generateFlightPrograms(depCountry, arrCountry) {
-            let programs = [];
-            let codes = new Set(["GA"]); // GuestAIR есть всегда
-            
-            const depA = getPrimaryAirline(depCountry);
-            if(depA) codes.add(depA);
-            const arrA = getPrimaryAirline(arrCountry);
-            if(arrA) codes.add(arrA);
-
-            let id = 0;
-            // Убеждаемся что GuestAIR (GA) первый в массиве (самый дешевый)
-            const sortedCodes = Array.from(codes).sort((a,b) => (a==="GA" ? -1 : (b==="GA" ? 1 : 0)));
-
-            sortedCodes.forEach(code => {
-                let hOut = Math.floor(Math.random() * 24).toString().padStart(2, '0');
-                let mOut = Math.floor(Math.random() * 60).toString().padStart(2, '0');
-                let hIn = Math.floor(Math.random() * 24).toString().padStart(2, '0');
-                let mIn = Math.floor(Math.random() * 60).toString().padStart(2, '0');
+            for(let i = 0; i < 9; i++) {
+                let hotelIndex = getRandomInt(0, hotelDatabase.length - 1);
+                let hotel = hotelDatabase[hotelIndex];
+                let depCity = departureCitiesList[getRandomInt(0, departureCitiesList.length - 1)];
                 
-                programs.push({
-                    id: id++,
-                    code: code,
-                    airlineName: airlinesData[code].name,
-                    timeOut: `${hOut}:${mOut}`,
-                    timeIn: `${hIn}:${mIn}`,
-                    multiplier: airlinesData[code].multiplier || 1.0,
-                    flCodeOut: code + (Math.floor(Math.random() * 8999) + 1000),
-                    flCodeIn: code + (Math.floor(Math.random() * 8999) + 1000),
-                });
-            });
-            return programs;
-        }
+                let r = Math.random() * 100;
+                let discount = 0;
+                // Математика вероятностей:
+                if (r <= 0.9) discount = getRandomInt(51, 70); // Шанс 0.9%
+                else if (r <= 10.9) discount = getRandomInt(20, 50); // Шанс 10%
+                else if (r <= 60.9) discount = getRandomInt(5, 15); // Шанс 50%
+                else discount = getRandomInt(1, 4); // Оставшиеся ~39.1% (минимальная скидка)
 
-        // Отрисовка списка рейсов
-        function renderFlightOptions(basePriceNoFlight) {
-            const list = document.getElementById('flight-options-list');
-            list.innerHTML = "";
-            
-            // За базу берем цену первого рейса (GuestAIR)
-            let cheapestTotal = Math.round(basePriceNoFlight * currentFlightPrograms[0].multiplier);
+                hotToursList.push({ hotelIndex, departure: depCity, discount });
 
-            currentFlightPrograms.forEach(prog => {
-                let totalProg = Math.round(basePriceNoFlight * prog.multiplier);
-                let diff = totalProg - cheapestTotal;
-                
-                let diffText = diff > 0 ? `<span style="color: #cc1b5e; font-weight: bold;">+ ${diff.toLocaleString('ru-RU')} ${activeHotel.currency}</span>` : `<span style="color: #2ecc71; font-weight: bold;">Самый дешевый</span>`;
+                // Расчет цен для витрины (базовая на двоих)
+                let pricePerNight = hotel.priceMin + (hotel.priceMax - hotel.priceMin) * 0.5;
+                let basePriceForOne = Math.round(pricePerNight * 6 * 1.15); // За 6 ночей с перелетом
+                let discountedPrice = Math.round(basePriceForOne * (1 - discount / 100));
 
-                let div = document.createElement('div');
-                div.className = "flight-option-item";
-                div.style.cssText = `padding: 10px; border: 1px solid ${activeFlightId === prog.id ? 'var(--primary)' : '#ddd'}; border-radius: 8px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; background: ${activeFlightId === prog.id ? '#f0fdfd' : 'white'}; transition: 0.2s;`;
-                div.onclick = () => {
-                    activeFlightId = prog.id;
-                    updateSelectedFlightDisplay();
-                    updateDetailsPrice();
-                    toggleFlightOptions();
-                };
-                
-                div.innerHTML = `
-                    <div>
-                        <div style="font-weight: 600;">${prog.airlineName}</div>
-                        <div style="font-size: 12px; color: #666;">Туда: ${prog.flCodeOut} в ${prog.timeOut} | Обратно: ${prog.flCodeIn} в ${prog.timeIn}</div>
+                const card = document.createElement('div');
+                card.className = "hotel-card";
+                card.onclick = () => openHotTour(i);
+                card.innerHTML = `
+                    <div class="hotel-card-img" style="background-image: url('${hotel.img}')">
+                        <div class="discount-badge">-${discount}%</div>
                     </div>
-                    <div style="text-align: right;">
-                        ${diffText}
+                    <div class="hotel-card-body">
+                        <div>
+                            <div class="stars">${"★".repeat(hotel.stars)}</div>
+                            <div class="hotel-title">${hotel.name}</div>
+                            <div style="color: var(--primary); font-size: 13px;">📍 Вылет: ${depCity} → ${hotel.resort}</div>
+                        </div>
+                        <div style="display:flex; justify-content:flex-end; margin-top:15px;">
+                            <div class="price-box" style="background: #e74c3c;">
+                                <div class="old-price">${basePriceForOne.toLocaleString('ru-RU')} ${hotel.currency}</div>
+                                <div class="price-value">${discountedPrice.toLocaleString('ru-RU')} ${hotel.currency}</div>
+                                <div class="price-label">от (за 1 чел.)</div>
+                            </div>
+                        </div>
                     </div>
                 `;
-                list.appendChild(div);
-            });
+                container.appendChild(card);
+            }
         }
 
-        function toggleFlightOptions() {
-            const list = document.getElementById('flight-options-list');
-            list.style.display = list.style.display === 'none' ? 'flex' : 'none';
+        window.onload = () => {
+            initHotTours();
+        };
+
+        function getAirportCode(cityName) { return cityName.substring(0, 3).toUpperCase(); }
+
+        function generateFlightInfo(depCountry, arrCountry) {
+            let airlines = new Set();
+            const groupPE = ["Королевство Пернии", "Эммария", "Орфия"];
+            
+            airlines.add("GA"); 
+
+            const checkCountry = (c) => {
+                if (c === "Мимиляндия") airlines.add("ML");
+                if (groupPE.includes(c)) airlines.add("PE");
+                if (c === "Варландия") airlines.add("DP");
+                if (c === "Инопланетяне") airlines.add("AL");
+            };
+
+            checkCountry(depCountry);
+            checkCountry(arrCountry);
+
+            let available = Array.from(airlines);
+            let chosenCode = available[Math.floor(Math.random() * available.length)];
+            let num = Math.floor(Math.random() * 8999) + 1000;
+            
+            let h = Math.floor(Math.random() * 24).toString().padStart(2, '0');
+            let m = Math.floor(Math.random() * 60).toString().padStart(2, '0');
+            
+            return `${chosenCode}${num} ${h}:${m}`;
         }
 
-        function updateSelectedFlightDisplay() {
-            const prog = currentFlightPrograms.find(p => p.id === activeFlightId);
-            document.getElementById('sf-airline-name').innerText = prog.id === 0 ? `${prog.airlineName} (Самый дешевый)` : prog.airlineName;
-            document.getElementById('fl-code-out').innerText = `${prog.flCodeOut} ${prog.timeOut}`;
-            document.getElementById('fl-code-in').innerText = `${prog.flCodeIn} ${prog.timeIn}`;
-        }
+        async function syncFlights(departureCity, destCity, dateOutObj, nights) {
+            const depCountry = cityToCountryMap[departureCity] || "Мимиляндия";
+            const arrCountry = hotelDatabase.find(h => h.resort === destCity)?.country || "Мимиляндия";
 
-        function syncFlights(departureCity, destCity, dateOutObj, nights) {
             const depCode = getAirportCode(departureCity);
-            const arrCode = getAirportCode(destCity);
+            let destinationCityForFlight = destCity;
+            
+            if (destCity === "Остров Святой Сальной") destinationCityForFlight = "Бабулети";
+            else if (destCity === "Блакторнен") destinationCityForFlight = "Таумапилс";
+            else if (destCity === "Стенборг") destinationCityForFlight = "Талер";
+            else if (destCity === "Грёнкасл") destinationCityForFlight = "Бьоркпилс";
+            else if (destCity === "Козявкино") destinationCityForFlight = "Мудиаалия";
+            else if (destCity === "Портжополь") destinationCityForFlight = "Пуэрто-Пернито";
+
+            const arrCode = getAirportCode(destinationCityForFlight);
             
             let dateInObj = new Date(dateOutObj);
             dateInObj.setDate(dateInObj.getDate() + nights);
@@ -565,18 +543,26 @@
             return {
                 outDate: dateOutObj.toLocaleDateString('ru-RU', formatOpts),
                 outRoute: `${depCode} → ${arrCode}`,
+                outCode: generateFlightInfo(depCountry, arrCountry),
+                
                 inDate: dateInObj.toLocaleDateString('ru-RU', formatOpts),
-                inRoute: `${arrCode} → ${depCode}`
+                inRoute: `${arrCode} → ${depCode}`,
+                inCode: generateFlightInfo(arrCountry, depCountry)
             };
         }
 
         function showView(viewId) {
             document.querySelectorAll('.view').forEach(view => view.classList.remove('active'));
+            document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active-link'));
+            
             const targetView = document.getElementById(viewId);
             if (targetView) {
                 targetView.classList.add('active');
                 window.scrollTo(0, 0);
             }
+            
+            if (viewId === 'view-home') document.getElementById('link-home').classList.add('active-link');
+            if (viewId === 'view-hot') document.getElementById('link-hot').classList.add('active-link');
         }
 
         function getSeasonFactor(dateObj) {
@@ -587,6 +573,8 @@
         }
 
         function executeSearch() {
+            activeHotTourDiscount = 0; // Сбрасываем скидку при обычном поиске
+
             const rawDate = document.getElementById('search-date').value;
             const dateObj = new Date(rawDate || new Date());
             
@@ -595,7 +583,8 @@
                 resort: document.getElementById('search-resort').value,
                 dateObj: dateObj,
                 nights: parseInt(document.getElementById('search-nights').value) || 6,
-                seasonFactor: getSeasonFactor(dateObj)
+                seasonFactor: getSeasonFactor(dateObj),
+                flightMarkup: 1.10 + (Math.random() * 0.15)
             };
 
             const container = document.getElementById('hotel-container');
@@ -603,16 +592,13 @@
 
             const filteredHotels = hotelDatabase.filter(h => currentSearch.resort === "Все" || h.resort === currentSearch.resort);
 
-            filteredHotels.forEach(hotel => {
-                const originalIndex = hotelDatabase.indexOf(hotel);
-                const baseFlightMarkup = 1.10 + ((originalIndex % 15) / 100); 
-
+            filteredHotels.forEach((hotel, index) => {
                 const pricePerNight = hotel.priceMin + (hotel.priceMax - hotel.priceMin) * currentSearch.seasonFactor;
-                const basePriceForOne = Math.round(pricePerNight * currentSearch.nights * baseFlightMarkup);
+                const basePriceForOne = Math.round(pricePerNight * currentSearch.nights * currentSearch.flightMarkup);
                 
                 const card = document.createElement('div');
                 card.className = "hotel-card";
-                card.onclick = () => openDetails(originalIndex);
+                card.onclick = () => openDetails(hotelDatabase.indexOf(hotel));
                 card.innerHTML = `
                     <div class="hotel-card-img" style="background-image: url('${hotel.img}')"></div>
                     <div class="hotel-card-body">
@@ -662,38 +648,27 @@
             setTimeout(() => { img.classList.remove('highlighted-img'); }, 3000);
         }
 
-        // Логика Трансфера
-        function onTransferChange() {
-            const transferCheck = document.getElementById('check-transfer');
-            const transferBadge = document.getElementById('transfer-badge');
+        // ОТКРЫТИЕ ГОРЯЩЕГО ТУРА
+        function openHotTour(index) {
+            const tour = hotToursList[index];
+            activeHotTourDiscount = tour.discount;
+            const hotel = hotelDatabase[tour.hotelIndex];
+
+            // Настраиваем параметры поиска под горящий тур
+            currentSearch = {
+                departure: tour.departure,
+                resort: hotel.resort,
+                dateObj: new Date(),
+                nights: 6,
+                seasonFactor: 0.5,
+                flightMarkup: 1.15
+            };
             
-            if (activeHotel.stars >= 4) {
-                if(transferCheck.checked) {
-                    transferBadge.innerText = "Включен (бесплатно)";
-                    transferBadge.style.background = "#d4edda";
-                    transferBadge.style.color = "#155724";
-                } else {
-                    transferBadge.innerText = "Без трансфера";
-                    transferBadge.style.background = "#e2e3e5";
-                    transferBadge.style.color = "#383d41";
-                }
-            } else {
-                if(transferCheck.checked) {
-                    transferBadge.innerText = "+ 150 " + activeHotel.currency + " (добавлен)";
-                    transferBadge.style.background = "#d4edda";
-                    transferBadge.style.color = "#155724";
-                } else {
-                    transferBadge.innerText = "+ 150 " + activeHotel.currency;
-                    transferBadge.style.background = "#fff3cd";
-                    transferBadge.style.color = "#856404";
-                }
-            }
-            updateDetailsPrice();
+            openDetails(tour.hotelIndex);
         }
 
-        function openDetails(index) {
+        async function openDetails(index) {
             activeHotel = hotelDatabase[index];
-            activeOriginalIndex = index;
             
             document.getElementById('detail-img').src = activeHotel.img;
             document.getElementById('detail-title').innerText = activeHotel.name;
@@ -717,32 +692,21 @@
             document.getElementById('select-adults').value = "2";
             document.getElementById('select-children').value = "0";
 
-            // Инициализация чекбокса трансфера
-            const transferCheck = document.getElementById('check-transfer');
-            transferCheck.checked = activeHotel.stars >= 4;
-            // Устанавливаем UI чекбокса (но без вызова updateDetailsPrice, так как он вызовется ниже)
-            
-            const flights = syncFlights(currentSearch.departure, activeHotel.resort, currentSearch.dateObj, currentSearch.nights);
+            const flights = await syncFlights(currentSearch.departure, activeHotel.resort, currentSearch.dateObj, currentSearch.nights);
             document.getElementById('fl-date-out').innerText = flights.outDate;
             document.getElementById('fl-route-out').innerText = flights.outRoute;
+            document.getElementById('fl-code-out').innerText = flights.outCode;
             document.getElementById('fl-nights').innerText = `${currentSearch.nights} ночей`;
             document.getElementById('fl-date-in').innerText = flights.inDate;
             document.getElementById('fl-route-in').innerText = flights.inRoute;
+            document.getElementById('fl-code-in').innerText = flights.inCode;
 
-            // Определяем страны и генерируем программы
-            const depCountry = cityToCountryMap[currentSearch.departure] || "Мимиляндия";
-            currentFlightPrograms = generateFlightPrograms(depCountry, activeHotel.country);
-            activeFlightId = 0; // Сбрасываем на самый дешевый
-
-            document.getElementById('flight-options-list').style.display = 'none';
-            updateSelectedFlightDisplay();
-            onTransferChange(); // Полностью обновит цену
-            
+            updateDetailsPrice();
             showView('view-details');
         }
 
         function updateDetailsPrice() {
-            if (!activeHotel || currentFlightPrograms.length === 0) return;
+            if (!activeHotel) return;
 
             const adults = parseInt(document.getElementById('select-adults').value);
             const children = parseInt(document.getElementById('select-children').value);
@@ -754,25 +718,16 @@
             const roomMultiplier = roomTypesData[selectedRoom] || 1.0;
 
             const pricePerNight = activeHotel.priceMin + (activeHotel.priceMax - activeHotel.priceMin) * currentSearch.seasonFactor;
-            const baseFlightMarkup = 1.10 + ((activeOriginalIndex % 15) / 100); 
+            
+            let totalPrice = Math.round(pricePerNight * currentSearch.nights * peopleMultiplier * foodMultiplier * roomMultiplier * currentSearch.flightMarkup);
 
-            // Стоимость базы (без рейса и без трансфера)
-            const basePriceNoFlight = pricePerNight * currentSearch.nights * peopleMultiplier * foodMultiplier * roomMultiplier * baseFlightMarkup;
-
-            // Рендер списка вылетов, чтобы обновить надписи разницы в цене
-            renderFlightOptions(basePriceNoFlight);
-
-            // Множитель конкретного выбранного рейса
-            const prog = currentFlightPrograms.find(p => p.id === activeFlightId);
-            const flightMultiplier = prog ? prog.multiplier : 1.0;
-
-            // Считаем трансфер (Только если отель <= 3 звезд и галочка стоит)
-            let transferCost = 0;
-            if (activeHotel.stars <= 3 && document.getElementById('check-transfer').checked) {
-                transferCost = 150 * peopleMultiplier;
+            const discountDisplay = document.getElementById('discount-display');
+            if (activeHotTourDiscount > 0) {
+                totalPrice = Math.round(totalPrice * (1 - activeHotTourDiscount / 100));
+                discountDisplay.innerText = `Применена скидка -${activeHotTourDiscount}%`;
+            } else {
+                discountDisplay.innerText = '';
             }
-
-            const totalPrice = Math.round(basePriceNoFlight * flightMultiplier) + transferCost;
 
             document.getElementById('detail-price').innerText = `${totalPrice.toLocaleString('ru-RU')} ${activeHotel.currency}`;
         }
